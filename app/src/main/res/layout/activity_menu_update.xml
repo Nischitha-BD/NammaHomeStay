@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_white">
+
+    <androidx.appcompat.widget.Toolbar
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/bg_white">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Manage Homestay &amp; Rooms"
+            android:textColor="@color/primary_blue"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </androidx.appcompat.widget.Toolbar>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <!-- Section: Homestay Info -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="General Information"
+                android:textColor="@color/primary_blue"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Homestay Name"
+                android:textColor="@color/text_gray"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etHomestayName"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/search_bg"
+                android:hint="e.g. Gowda Farmhouse"
+                android:paddingHorizontal="16dp"
+                android:inputType="textCapWords"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Location (City, District)"
+                android:textColor="@color/text_gray"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etHomestayLocation"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/search_bg"
+                android:hint="e.g. Madikeri, Coorg"
+                android:paddingHorizontal="16dp"
+                android:inputType="textCapWords"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="About Homestay (Description)"
+                android:textColor="@color/text_gray"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etAboutHomestay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/search_bg"
+                android:hint="Tell travelers about your stay, location, etc."
+                android:padding="12dp"
+                android:inputType="textMultiLine"
+                android:minLines="3"
+                android:gravity="top"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Stay Rules"
+                android:textColor="@color/text_gray"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/etStayRules"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:hint="e.g. No smoking inside, Check-out by 11 AM"
+                android:inputType="textMultiLine"
+                android:minLines="2"
+                android:gravity="top"
+                android:background="@drawable/search_bg"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Homestay Cover Photo (Main Image)"
+                android:textColor="@color/text_gray"
+                android:textSize="12sp"
+                android:layout_marginBottom="4dp"/>
+
+            <ImageView
+                android:id="@+id/ivHomestayCover"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:scaleType="centerCrop"
+                android:background="@color/bg_light_gray"
+                android:layout_marginBottom="8dp"/>
+
+            <Button
+                android:id="@+id/btnSelectCoverPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Select Cover Photo"
+                android:textAllCaps="false"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                app:strokeColor="@color/primary_blue"
+                android:textColor="@color/primary_blue"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Amenities Offered"
+                android:textColor="@color/text_gray"
+                android:textSize="12sp"
+                android:layout_marginBottom="8dp"/>
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:layout_marginBottom="32dp">
+                <CheckBox android:id="@+id/cbWifi" android:text="Wi-Fi" />
+                <CheckBox android:id="@+id/cbParking" android:text="Parking" />
+                <CheckBox android:id="@+id/cbHotWater" android:text="Hot Water" />
+                <CheckBox android:id="@+id/cbFood" android:text="Home Food" />
+                <CheckBox android:id="@+id/cbView" android:text="Farm View" />
+                <CheckBox android:id="@+id/cbCampfire" android:text="Campfire" />
+            </GridLayout>
+
+            <!-- Section: Manage Rooms -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Manage Rooms"
+                android:textColor="@color/primary_blue"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:layout_marginBottom="16dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="12dp">
+
+                <Spinner
+                    android:id="@+id/spinnerRoomType"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/search_bg"
+                    android:entries="@array/room_types" />
+
+                <EditText
+                    android:id="@+id/etRoomPrice"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/search_bg"
+                    android:hint="Price/Night"
+                    android:inputType="number"
+                    android:paddingHorizontal="16dp" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/etRoomCount"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/search_bg"
+                android:hint="Rooms Available"
+                android:inputType="number"
+                android:paddingHorizontal="16dp"
+                android:layout_marginBottom="12dp"/>
+
+            <ImageView
+                android:id="@+id/ivRoomPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:scaleType="centerCrop"
+                android:background="@color/bg_light_gray"
+                android:layout_marginBottom="8dp"/>
+
+            <Button
+                android:id="@+id/btnSelectRoomPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Select Room Photo"
+                android:textAllCaps="false"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                app:strokeColor="@color/primary_blue"
+                android:textColor="@color/primary_blue"
+                android:layout_marginBottom="16dp"/>
+
+            <Button
+                android:id="@+id/btnAddRoom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Add / Update Room"
+                android:textAllCaps="false"
+                android:backgroundTint="@color/accent_amber"
+                android:textColor="@color/text_black"
+                android:layout_marginBottom="16dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvRoomsManage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:layout_marginBottom="32dp"/>
+
+            <!-- Section: Manage Secret Spots -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Local Secret Spots"
+                android:textColor="@color/primary_blue"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Spot Category"
+                android:textColor="@color/text_gray"
+                android:textSize="12sp"
+                android:layout_marginBottom="4dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerSpotCategory"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/search_bg"
+                android:entries="@array/spot_categories"
+                android:layout_marginBottom="12dp"/>
+
+            <EditText
+                android:id="@+id/etSpotName"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/search_bg"
+                android:hint="Spot Name (e.g. Hidden Waterfall)"
+                android:paddingHorizontal="16dp"
+                android:inputType="textCapWords"
+                android:layout_marginBottom="12dp"/>
+
+            <EditText
+                android:id="@+id/etSpotDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/search_bg"
+                android:hint="How to get there / Why it's special"
+                android:padding="12dp"
+                android:inputType="textMultiLine"
+                android:minLines="2"
+                android:gravity="top"
+                android:layout_marginBottom="12dp"/>
+
+            <ImageView
+                android:id="@+id/ivSpotPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:scaleType="centerCrop"
+                android:background="@color/bg_light_gray"
+                android:layout_marginBottom="8dp"/>
+
+            <Button
+                android:id="@+id/btnSelectSpotPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Select Spot Photo"
+                android:textAllCaps="false"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                app:strokeColor="@color/primary_blue"
+                android:textColor="@color/primary_blue"
+                android:layout_marginBottom="16dp"/>
+
+            <Button
+                android:id="@+id/btnAddSpot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Add Secret Spot"
+                android:textAllCaps="false"
+                android:backgroundTint="@color/accent_amber"
+                android:textColor="@color/text_black"
+                android:layout_marginBottom="16dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSpotsManage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:layout_marginBottom="32dp"/>
+
+            <!-- Section: Add Menu Item -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Manage Today's Menu"
+                android:textColor="@color/primary_blue"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Meal Category"
+                android:textColor="@color/text_gray"
+                android:textSize="12sp"
+                android:layout_marginBottom="4dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerMealCategory"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/search_bg"
+                android:entries="@array/meal_types"
+                android:layout_marginBottom="12dp"/>
+
+            <EditText
+                android:id="@+id/etDishName"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/search_bg"
+                android:hint="Dish Name (e.g. Akki Rotti)"
+                android:paddingHorizontal="16dp"
+                android:inputType="textCapWords"
+                android:layout_marginBottom="12dp"/>
+
+            <EditText
+                android:id="@+id/etDishDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/search_bg"
+                android:hint="Description"
+                android:padding="12dp"
+                android:inputType="textMultiLine"
+                android:minLines="2"
+                android:gravity="top"
+                android:layout_marginBottom="12dp"/>
+
+            <EditText
+                android:id="@+id/etDishPrice"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/search_bg"
+                android:hint="Price (₹)"
+                android:paddingHorizontal="16dp"
+                android:inputType="number"
+                android:layout_marginBottom="12dp"/>
+
+            <ImageView
+                android:id="@+id/ivDishPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:scaleType="centerCrop"
+                android:background="@color/bg_light_gray"
+                android:layout_marginBottom="8dp"/>
+
+            <Button
+                android:id="@+id/btnSelectDishPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Select Dish Photo"
+                android:textAllCaps="false"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                app:strokeColor="@color/primary_blue"
+                android:textColor="@color/primary_blue"
+                android:layout_marginBottom="16dp"/>
+
+            <Button
+                android:id="@+id/btnAddDish"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Upload Dish to Menu"
+                android:backgroundTint="@color/accent_amber"
+                android:textColor="@color/text_black"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                app:cornerRadius="12dp"
+                android:layout_marginBottom="16dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvMenuList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:layout_marginBottom="32dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Homestay Gallery"
+                android:textColor="@color/primary_blue"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:layout_marginBottom="16dp"/>
+
+            <Button
+                android:id="@+id/btnAddGalleryPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Select &amp; Upload Gallery Photo"
+                android:textAllCaps="false"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                app:strokeColor="@color/primary_blue"
+                android:textColor="@color/primary_blue"
+                android:layout_marginBottom="16dp"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvGallery"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                android:layout_marginBottom="32dp"/>
+
+            <Button
+                android:id="@+id/btnSaveAllChanges"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="Save General Information"
+                android:backgroundTint="@color/primary_blue"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textAllCaps="false"
+                app:cornerRadius="12dp"
+                android:layout_marginBottom="48dp"/>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

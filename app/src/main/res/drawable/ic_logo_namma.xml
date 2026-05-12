@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- House Shape -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M50,20 L15,50 L15,85 L85,85 L85,50 Z" />
+
+    <!-- Roof -->
+    <path
+        android:fillColor="#388E3C"
+        android:pathData="M50,15 L10,50 L50,20 L90,50 Z" />
+
+    <!-- Door -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,85 L40,65 L60,65 L60,85 Z" />
+
+    <!-- Sun/Circle -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M80,30 A10,10 0 1,1 60,30 A10,10 0 1,1 80,30" />
+
+</vector>

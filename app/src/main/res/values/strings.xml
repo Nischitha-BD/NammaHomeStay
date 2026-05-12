@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">NammaHomeStay</string>
+    <string-array name="room_types">
+        <item>AC Room</item>
+        <item>Non-AC Room</item>
+        <item>Deluxe Suite</item>
+        <item>Dormitory</item>
+    </string-array>
+    <string-array name="meal_types">
+        <item>Breakfast</item>
+        <item>Lunch</item>
+        <item>Dinner</item>
+        <item>Snacks</item>
+        <item>Special Drinks</item>
+    </string-array>
+    <string-array name="spot_categories">
+        <item>Waterfalls</item>
+        <item>Temples</item>
+        <item>Trekking</item>
+        <item>Viewpoints</item>
+        <item>Adventure</item>
+        <item>Local Culture</item>
+        <item>Others</item>
+    </string-array>
+</resources>

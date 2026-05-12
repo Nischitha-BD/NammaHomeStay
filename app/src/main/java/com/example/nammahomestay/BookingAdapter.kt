@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 class BookingAdapter(private val bookings: List<Booking>) : RecyclerView.Adapter<BookingAdapter.BookingViewHolder>() {
 
     class BookingViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val tvHomestayName: TextView = itemView.findViewById(R.id.tvBookingHomestayName)
         val tvTravelerName: TextView = itemView.findViewById(R.id.tvBookingTravelerName)
         val tvRoomType: TextView = itemView.findViewById(R.id.tvBookingRoomType)
         val tvDates: TextView = itemView.findViewById(R.id.tvBookingDates)
@@ -23,6 +24,7 @@ class BookingAdapter(private val bookings: List<Booking>) : RecyclerView.Adapter
 
     override fun onBindViewHolder(holder: BookingViewHolder, position: Int) {
         val booking = bookings[position]
+        holder.tvHomestayName.text = booking.homestayName
         holder.tvTravelerName.text = "Traveler: ${booking.travelerName}"
         holder.tvRoomType.text = "Room: ${booking.roomType}"
         holder.tvDates.text = "Dates: ${booking.checkInDate} - ${booking.checkOutDate}"

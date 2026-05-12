@@ -147,7 +147,10 @@ class HomestayDetailsActivity : AppCompatActivity() {
         }
 
         btnInquiry.setOnClickListener {
-            startActivity(Intent(this, ContactActivity::class.java))
+            val intent = Intent(this, ContactActivity::class.java)
+            intent.putExtra("HOMESTAY_ID", homestayId)
+            intent.putExtra("HOMESTAY_NAME", findViewById<TextView>(R.id.tvHomeNameDetail).text.toString())
+            startActivity(intent)
         }
 
         findViewById<ImageButton>(R.id.btnGetDirections).setOnClickListener {
